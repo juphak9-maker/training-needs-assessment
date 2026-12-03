@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고양교육지원청 직무아카데미 수요 조사</title>
+<style>
+  :root { --navy:#0b2a5b; --blue:#1d5fd1; --light:#eaf1fb; --line:#d5dfee; --text:#1c2a3f; --bg:#f5f8fc; --card:#fff; --muted:#5b6b85;
+          box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --navy:#0a1d40; --blue:#5b94f0; --light:#16264a; --line:#2c3d63; --text:#e6edf9; --bg:#0d1730; --card:#13203f; --muted:#9db0d3; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:var(--text); }
+  header { background:var(--navy); color:#fff; padding:18px 20px; }
+  header h1 { margin:0; font-size:19px; } header p { margin:4px 0 0; font-size:13px; opacity:.8; }
+  main { max-width:900px; margin:0 auto; padding:16px; }
+  .tabs { display:flex; gap:6px; margin-bottom:14px; }
+  .tabs button { flex:1; padding:10px; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:6px; font-size:14px; cursor:pointer; }
+  .tabs button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  h2 { font-size:16px; color:var(--blue); border-left:4px solid var(--blue); padding-left:8px; margin:22px 0 10px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  label.f { display:block; font-weight:bold; font-size:14px; margin:14px 0 6px; }
+  input[type=text], input[type=password], select, textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:6px; font:inherit; background:var(--card); color:var(--text); }
+  .opts { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .opt { border:1px solid var(--line); border-radius:6px; padding:9px; font-size:14px; display:flex; gap:8px; align-items:center; cursor:pointer; }
+  .opt:has(input:checked) { background:var(--light); border-color:var(--blue); }
+  .hint { font-size:12px; color:var(--muted); margin-top:6px; }
+  .btn { margin-top:18px; width:100%; padding:13px; border:0; border-radius:6px; background:var(--blue); color:#fff; font-size:16px; cursor:pointer; }
+  .err { color:#c0392b; font-size:13px; margin-top:10px; min-height:1em; }
+  .ok { background:var(--light); border:1px solid var(--blue); border-radius:8px; padding:20px; text-align:center; }
+  .banner { background:#fff6d6; color:#6b5200; border:1px solid #ecd37a; border-radius:6px; padding:8px 12px; font-size:12px; margin-bottom:12px; }
+  .courses { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-top:3px solid var(--blue); border-radius:6px; padding:10px; text-align:center; }
+  .card b { display:block; font-size:22px; color:var(--blue); } .card span { font-size:13px; }
+  .bar { display:flex; align-items:center; gap:8px; margin:5px 0; font-size:13px; } .bar i { display:block; height:14px; background:var(--blue); border-radius:3px; min-width:2px; } .bar em { width:90px; font-style:normal; }
+  .tw { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:6px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; min-width:620px; }
+  th { background:var(--navy); color:#fff; padding:9px; text-align:left; white-space:nowrap; }
+  td { padding:9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .tag { display:inline-block; background:var(--light); border:1px solid var(--line); border-radius:10px; padding:1px 8px; margin:1px 2px 1px 0; font-size:12px; white-space:nowrap; }
+  .atag { background:var(--blue); color:#fff; border-radius:10px; padding:1px 8px; font-size:11px; margin-left:4px; white-space:nowrap; }
+  .groups { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; }
+  .gbox { background:var(--card); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .gbox h3 { margin:0; padding:8px 12px; background:var(--light); font-size:14px; display:flex; justify-content:space-between; }
+  .gbox ul { margin:0; padding:8px 12px 8px 28px; font-size:13px; } .gbox .empty { color:var(--muted); list-style:none; margin-left:-16px; }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>고양교육지원청 직무아카데미 수요 조사</h1>
+  <p>관내 학교·지원청 일반직 공무원 대상</p>
+</header>
+<main>
+  <div id="mode"></div>
+  <div class="tabs" id="tabs">
+    <button id="t1" class="on">수요조사 신청</button>
+    <button id="t2">신청 현황 (관리자)</button>
+  </div>
+
+  <section id="formView">
+    <div class="panel" id="formBox">
+      <label class="f" for="rank">직급</label>
+      <select id="rank"><option value="">선택하세요</option><option>실무수습</option><option>9급</option><option>8급</option><option>7급</option><option>6급</option><option>5급</option></select>
+
+      <label class="f">희망 연수 과정 (여러 개 선택 가능)</label>
+      <div class="opts" id="courseOpts"></div>
+      <div id="detailBox"></div>
+      <div id="etcBox" class="hide">
+        <label class="f" for="etc">기타(주관식) 희망 내용</label>
+        <textarea id="etc" rows="3" maxlength="300" placeholder="듣고 싶은 내용을 자유롭게 적어 주세요."></textarea>
+        <div class="hint" id="etcPreview"></div>
+      </div>
+
+      <label class="f">희망 연수 방법</label>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="method" value="대면"> 대면</label>
+        <label class="opt"><input type="radio" name="method" value="비대면"> 비대면</label>
+      </div>
+
+      <label class="f">희망 연수 시간</label>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="time" value="3시간(오전)"> 3시간(오전)</label>
+        <label class="opt"><input type="radio" name="time" value="3시간(오후)"> 3시간(오후)</label>
+        <label class="opt"><input type="radio" name="time" value="6시간(종일)"> 6시간(종일)</label>
+      </div>
+
+      <label class="f">개인정보 수집·이용 동의</label>
+      <div class="hint">수집 항목: 직급, 희망 연수 내용 (성명·소속은 수집하지 않습니다) / 목적: 직무아카데미 연수 수요 파악 / 보유 기간: 조사 종료 후 지체 없이 파기</div>
+      <label class="opt" style="margin-top:8px"><input type="checkbox" id="agree"> 위 내용에 동의합니다.</label>
+
+      <div class="err" id="err"></div>
+      <button class="btn" id="submit">제출하기</button>
+    </div>
+    <div class="ok hide" id="done"><b>제출이 완료되었습니다. 감사합니다.</b><div class="hint">내용을 고치려면 아래 버튼으로 다시 제출해 주세요. (같은 계정은 마지막 제출 1건만 남습니다)</div><button class="btn" id="again" style="width:auto;padding:10px 20px">새로 작성하기</button></div>
+  </section>
+
+  <section id="adminView" class="hide">
+    <div class="panel" id="lock"><label class="f" for="pw">관리자 비밀번호</label><input type="password" id="pw" maxlength="30" autocomplete="off"><div class="err" id="pwErr"></div><button class="btn" id="pwBtn">확인</button></div>
+    <div id="adminBody" class="hide">
+    <h2>연수 과정별 신청 현황 (총 <span id="total">0</span>명)</h2>
+    <div class="courses" id="courses"></div>
+    <h2>연수 방법별 신청 현황</h2>
+    <div id="methods"></div>
+    <h2>연수 시간별 신청 현황</h2>
+    <div id="times"></div>
+    <h2>세부 과정 수요 순위 (상위 5개)</h2>
+    <div id="dtop"></div>
+    <h2>과정별 구체적 요청</h2>
+    <div class="groups" id="dgroups"></div>
+    <div class="hint">※ 띄어쓰기·대소문자 차이는 같은 과정으로 묶습니다. 물선위=물품선정위원회처럼 같은 뜻의 다른 표현은 파일 안 SYN 목록에 추가해 합칩니다.</div>
+    <h2>기타(주관식) 의견 분야별 분류</h2>
+    <div class="groups" id="groups"></div>
+    <div class="hint">※ 의견 속 단어(예: '수의', '입찰' → 계약)를 보고 자동 분류합니다. 해당 단어가 없으면 '그 외'입니다.</div>
+    <h2>신청자 목록</h2>
+    <div class="tw"><table><thead><tr><th>번호</th><th>직급</th><th>희망 과정</th><th>방법</th><th>시간</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<script>
+var COURSES = ["급여","계약기초","계약심화","물품 및 재산","공사","시설관리","기타(주관식)"];
+var AREAS = {
+  "급여": ["급여","수당","호봉","연말정산","보수","퇴직","4대보험","성과급"],
+  "계약": ["계약","수의","입찰","낙찰","견적","나라장터","과업"],
+  "물품 및 재산": ["물품","재산","비품","불용","처분","자산","재물조사","관리전환"],
+  "공사": ["공사","설계","감리","준공","하자","시공"],
+  "시설관리": ["시설관리","시설물","소방","안전점검","유지보수","냉난방","승강기"]
+};
+var AREA_ORDER = ["급여","계약","물품 및 재산","공사","시설관리","그 외"];
+var TIMES = ["3시간(오전)","3시간(오후)","6시간(종일)"];
+var db = null, userCap = null, isAdmin = true, data = [];
+
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function classify(t){
+  var f=[]; for (var a in AREAS){ if (AREAS[a].some(function(k){return t.indexOf(k)>-1;})) f.push(a); }
+  return f.length ? f : ["그 외"];
+}
+function $(id){ return document.getElementById(id); }
+
+/* ---------- 저장소 ---------- */
+
+async function saveResponse(item){
+  if (db) { var uid = await userCap.id(); await db.doc("responses/"+uid).set(item); return; }
+  throw new Error("no_storage");
+}
+
+/* ---------- 신청 화면 ---------- */
+function buildForm(){
+  $("courseOpts").innerHTML = COURSES.map(function(c){
+    return '<label class="opt"><input type="checkbox" name="course" value="'+esc(c)+'"> '+esc(c)+'</label>';
+  }).join("");
+  document.querySelectorAll('input[name=course]').forEach(function(el){
+    el.addEventListener("change", function(){
+      var etcOn = document.querySelector('input[name=course][value="기타(주관식)"]').checked;
+      $("etcBox").classList.toggle("hide", !etcOn); syncDetails();
+    });
+  });
+  $("etc").addEventListener("input", function(){
+    var t=$("etc").value.trim();
+    $("etcPreview").textContent = t ? "자동 분류 분야: " + classify(t).join(", ") : "";
+  });
+  $("submit").addEventListener("click", submit);
+  $("again").addEventListener("click", function(){
+    ["etc"].forEach(function(i){$(i).value="";});
+    $("rank").value=""; $("agree").checked=false; $("etcPreview").textContent="";
+    document.querySelectorAll('input[name=course],input[name=method],input[name=time]').forEach(function(e){e.checked=false;});
+    $("etcBox").classList.add("hide"); $("detailBox").innerHTML="";
+    $("done").classList.add("hide"); $("formBox").classList.remove("hide");
+  });
+}
+var PH = {"급여":"예: 공무직 급여", "물품 및 재산":"예: 물선위 과정"};
+function syncDetails(){
+  var box=$("detailBox");
+  var sel=[].slice.call(document.querySelectorAll('input[name=course]:checked')).map(function(e){return e.value;}).filter(function(c){return c!=="기타(주관식)";});
+  var old={}; box.querySelectorAll("input[data-c]").forEach(function(i){old[i.dataset.c]=i.value;});
+  box.innerHTML = sel.map(function(c){
+    return '<label class="f">'+esc(c)+' — 구체적으로 원하는 과정 (선택)</label><input type="text" data-c="'+esc(c)+'" maxlength="100" placeholder="'+esc(PH[c]||"예: 원하는 세부 과정")+'">';
+  }).join("");
+  box.querySelectorAll("input[data-c]").forEach(function(i){ if(old[i.dataset.c]) i.value=old[i.dataset.c]; });
+}
+async function submit(){
+  var rank=$("rank").value;
+  var courses=[].slice.call(document.querySelectorAll('input[name=course]:checked')).map(function(e){return e.value;});
+  var m=document.querySelector('input[name=method]:checked'), tm=document.querySelector('input[name=time]:checked');
+  var etcOn = courses.indexOf("기타(주관식)")>-1, etc = etcOn ? $("etc").value.trim() : "";
+  var details={}; document.querySelectorAll("#detailBox input[data-c]").forEach(function(i){var v=i.value.trim(); if(v) details[i.dataset.c]=v;});
+  var msg="";
+  if(!rank) msg="직급을 선택해 주세요.";
+  else if(!courses.length) msg="희망 연수 과정을 1개 이상 선택해 주세요.";
+  else if(etcOn && !etc) msg="기타(주관식) 내용을 적어 주세요.";
+  else if(!m) msg="희망 연수 방법을 선택해 주세요.";
+  else if(!tm) msg="희망 연수 시간을 선택해 주세요.";
+  else if(!$("agree").checked) msg="개인정보 수집·이용에 동의해 주셔야 제출할 수 있습니다.";
+  $("err").textContent = msg;
+  if(msg) return;
+  $("submit").disabled = true;
+  try {
+    await saveResponse({rank:rank, courses:courses, details:details, etc:etc, method:m.value, time:tm.value, at:new Date().toISOString()});
+    $("formBox").classList.add("hide"); $("done").classList.remove("hide");
+  } catch(e) {
+    $("err").textContent = "제출하지 못했습니다. 링크 접근 권한을 확인한 뒤 다시 시도해 주세요.";
+  }
+  $("submit").disabled = false;
+}
+
+/* ---------- 관리자 화면 ---------- */
+var SYN = [
+  [["물선위","물품선정위원회"], "물품선정위원회(물선위)"],
+  [["공무직"], "공무직 급여"]
+];
+function tally(list){
+  var m={};
+  list.forEach(function(t){
+    var key=t.replace(/\s+/g,"").toLowerCase(), label=t;
+    SYN.forEach(function(s){ if(s[0].some(function(k){return key.indexOf(k)>-1;})){ label=s[1]; key=s[1]; } });
+    if(!m[key]) m[key]={label:label,n:0};
+    m[key].n++;
+  });
+  return Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){return b.n-a.n;});
+}
+function renderAdmin(){
+  $("total").textContent = data.length;
+  $("courses").innerHTML = COURSES.map(function(c){
+    var n=data.filter(function(d){return d.courses.indexOf(c)>-1;}).length;
+    return '<div class="card"><b>'+n+'</b><span>'+esc(c)+'</span></div>';
+  }).join("");
+  var mx = Math.max(1, data.length);
+  $("methods").innerHTML = ["대면","비대면"].map(function(k){
+    var n=data.filter(function(d){return d.method===k;}).length;
+    return '<div class="bar"><em>'+k+' '+n+'명</em><i style="width:'+Math.round(n/mx*70)+'%"></i></div>';
+  }).join("");
+  $("times").innerHTML = TIMES.map(function(k){
+    var n=data.filter(function(d){return d.time===k;}).length;
+    return '<div class="bar"><em>'+k+' '+n+'명</em><i style="width:'+Math.round(n/mx*70)+'%"></i></div>';
+  }).join("");
+  var dk={}; COURSES.forEach(function(c){dk[c]=[];});
+  data.forEach(function(d){ if(d.details) for(var c in d.details){ if(dk[c]) dk[c].push(d.details[c]); } });
+  $("dgroups").innerHTML = COURSES.filter(function(c){return c!=="기타(주관식)";}).map(function(c){
+    var li = tally(dk[c]).map(function(r){return "<li>"+esc(r.label)+" <b>"+r.n+"명</b></li>";}).join("") || '<li class="empty">의견 없음</li>';
+    return '<div class="gbox"><h3><span>'+esc(c)+'</span><span>'+dk[c].length+'건</span></h3><ul>'+li+'</ul></div>';
+  }).join("");
+  var top=[]; COURSES.forEach(function(c){ tally(dk[c]).forEach(function(r){ top.push({l:c+" · "+r.label,n:r.n}); }); });
+  top.sort(function(a,b){return b.n-a.n;}); top=top.slice(0,5);
+  var tmax=top.length?top[0].n:1;
+  $("dtop").innerHTML = top.length ? top.map(function(r){return '<div class="bar"><em style="width:210px">'+esc(r.l)+' '+r.n+'명</em><i style="width:'+Math.round(r.n/tmax*45)+'%"></i></div>';}).join("") : '<div class="hint">아직 입력된 세부 과정이 없습니다.</div>';
+  var bk={}; AREA_ORDER.forEach(function(a){bk[a]=[];});
+  data.forEach(function(d){ if(d.etc) classify(d.etc).forEach(function(a){bk[a].push(d.etc);}); });
+  $("groups").innerHTML = AREA_ORDER.map(function(a){
+    var li = bk[a].map(function(t){return "<li>"+esc(t)+"</li>";}).join("") || '<li class="empty">의견 없음</li>';
+    return '<div class="gbox"><h3><span>'+esc(a)+'</span><span>'+bk[a].length+'건</span></h3><ul>'+li+'</ul></div>';
+  }).join("");
+  $("rows").innerHTML = data.map(function(d,i){
+    var t=d.courses.map(function(c){return '<span class="tag">'+esc(c)+(d.details&&d.details[c]?': '+esc(d.details[c]):'')+'</span>';}).join("");
+    if(d.etc) t+='<div class="hint">기타: '+esc(d.etc)+' '+classify(d.etc).map(function(a){return '<span class="atag">'+esc(a)+'</span>';}).join("")+'</div>';
+    return "<tr><td>"+(i+1)+"</td><td>"+esc(d.rank)+"</td><td>"+t+"</td><td>"+esc(d.method)+"</td><td>"+esc(d.time||"-")+"</td></tr>";
+  }).join("");
+}
+
+/* ---------- 탭 ---------- */
+function show(which){
+  if(which!==2){ $("lock").classList.remove("hide"); $("adminBody").classList.add("hide"); }
+  $("formView").classList.toggle("hide", which!==1);
+  $("adminView").classList.toggle("hide", which!==2);
+  $("t1").classList.toggle("on", which===1); $("t2").classList.toggle("on", which===2);
+}
+var ADMIN_PW = "1234";
+function unlock(){
+  if($("pw").value===ADMIN_PW){ $("lock").classList.add("hide"); $("adminBody").classList.remove("hide"); $("pw").value=""; $("pwErr").textContent=""; }
+  else $("pwErr").textContent="비밀번호가 맞지 않습니다.";
+}
+$("pwBtn").onclick=unlock;
+$("pw").addEventListener("keydown",function(e){ if(e.key==="Enter") unlock(); });
+$("t1").onclick=function(){show(1);}; $("t2").onclick=function(){show(2);};
+
+/* ---------- 시작 ---------- */
+buildForm();
+(async function init(){
+  var user=null;
+  try { if (window.claude) { db = await claude.use("db"); user = await claude.use("user"); userCap = user; if (!user) db = null; } } catch(e){ db=null; }
+  if (db) {
+    try { isAdmin = user ? await user.canEdit() : false; } catch(e){ isAdmin=false; }
+    if (!isAdmin) { $("tabs").classList.add("hide"); }
+    else {
+      db.collection("responses").onSnapshot(function(s){
+        data = s.docs.map(function(x){return x.data();}); renderAdmin();
+      }, function(){});
+    }
+  } else {
+    $("tabs").classList.add("hide"); $("submit").disabled = true;
+    $("mode").innerHTML = '<div class="banner">현재 응답을 저장할 수 없는 상태입니다. Claude에 로그인한 뒤 공유받은 링크로 다시 열어 주세요.</div>';
+  }
+  show(1);
+})();
+</script>
+</body>
+</html>
